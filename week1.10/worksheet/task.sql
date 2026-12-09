@@ -14,9 +14,10 @@ HAVING COUNT(t.trip_id) > 10
 ORDER BY number_of_trips DESC, m.last_name ASC;
 
 -- W3
-SELECT t.trip_id, m.last_name, t.start_station, t.duration_mins
+SELECT t.trip_id, m.last_name, s.name, t.duration_mins
 FROM trips t
 JOIN members m ON t.member_id = m.member_id
+JOIN stations s ON t.start_station = s.station_id
 WHERE t.duration_mins > 60
 ORDER BY t.duration_mins DESC;
 
