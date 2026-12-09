@@ -21,15 +21,20 @@ WHERE t.duration_mins > 60
 ORDER BY t.duration_mins DESC;
 
 -- W4
-
-SELECT
-
-
-For every station where more than 5 trips started in November 2026, show:
-
-1. the station's name
-2. the number of trips that started there in November 2026
-
-Show **the busiest station first**. If two stations have the same number of trips, sort them by **station name, A to Z**.
+SELECT s.name, COUNT(t.trip_id) AS number_of_trips
+FROM stations s 
+JOIN trips t ON s.station_id = t.start_station
+WHERE t.start_time LIKE '2026-11%'
+GROUP BY s.name
+HAVING COUNT(t.trip_id) > 5
+ORDER BY number_of_trips DESC, s.name ASC;
 
 -- W5
+SELECT m.last_name, ROUND(SUM(t.cost), 2) AS total_spent
+FROM members m 
+JOIN trips t ON m.member_id = t.member_id
+JOIN bikes b ON t.bike_id = b.bike_id
+WHERE b.bike_type = 'electric'
+GROUP BY m.member_id
+HAVING SUM(t.cost) > 50
+ORDER BY total_spent DESC;
