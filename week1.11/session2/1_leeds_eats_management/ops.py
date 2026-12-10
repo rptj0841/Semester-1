@@ -38,7 +38,18 @@ def busiest_restaurants(conn):
 
     Shows each restaurant's name and number of orders, busiest first.
     """
-    print("Not written yet.")
+    query = """
+    SELECT r.name, COUNT(o.order_id) AS number_of_orders
+    FROM restaurants r 
+    JOIN orders o ON r.restaurant_id = o.restaurant_id
+    GROUP BY r.name
+    ORDER BY number_of_orders DESC
+    LIMIT 5;
+    """
+    rows = conn.execute(query).fetchall()
+
+    for name, num in rows:
+        print(f"  {name}  {num}")
 
 
 def orders_waiting_for_a_driver(conn):
